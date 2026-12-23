@@ -1,0 +1,9 @@
+features,model,params
+inflation_only,ols,{}
+inflation_only,ridge,{'alpha': 43.28761281083057}
+inflation_only,pca_regression,{'n_components': 4}
+inflation_only,random_forest,"{'min_samples_leaf': 30, 'max_features': 1.0}"
+inflation_plus_commodities,ols,{}
+inflation_plus_commodities,ridge,{'alpha': 43.28761281083057}
+inflation_plus_commodities,pca_regression,{'n_components': 8}
+inflation_plus_commodities,random_forest,"{'min_samples_leaf': 30, 'max_features': 0.5}"
