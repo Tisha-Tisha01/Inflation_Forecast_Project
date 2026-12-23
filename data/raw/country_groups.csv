@@ -1,0 +1,188 @@
+iso3,country,country_group
+ABW,Aruba,emerging
+AFG,Afghanistan,emerging
+AGO,Angola,emerging
+ALB,Albania,emerging
+ARE,United Arab Emirates,emerging
+ARG,Argentina,emerging
+ARM,Armenia,emerging
+ATG,Antigua and Barbuda,emerging
+AUT,Austria,advanced
+AZE,Azerbaijan,emerging
+BDI,Burundi,emerging
+BEL,Belgium,advanced
+BEN,Benin,emerging
+BFA,Burkina Faso,emerging
+BGD,Bangladesh,emerging
+BGR,Bulgaria,emerging
+BHR,Bahrain,emerging
+BHS,Bahamas,emerging
+BIH,Bosnia and Herzegovina,emerging
+BLR,Belarus,emerging
+BLZ,Belize,emerging
+BOL,Bolivia,emerging
+BRA,Brazil,emerging
+BRB,Barbados,emerging
+BRN,Brunei Darussalam,emerging
+BTN,Bhutan,emerging
+BWA,Botswana,emerging
+CAF,Central African Republic,emerging
+CAN,Canada,advanced
+CHE,Switzerland,advanced
+CHL,Chile,emerging
+CHN,China,emerging
+CIV,Cote d'Ivoire,emerging
+CMR,Cameroon,emerging
+COD,"Congo, Dem. Rep.",emerging
+COG,"Congo, Rep.",emerging
+COL,Colombia,emerging
+COM,Comoros,emerging
+CPV,Cabo Verde,emerging
+CRI,Costa Rica,emerging
+CUW,Curacao,emerging
+CYP,Cyprus,advanced
+CZE,Czech Republic,advanced
+DEU,Germany,advanced
+DJI,Djibouti,emerging
+DMA,Dominica,emerging
+DNK,Denmark,advanced
+DOM,Dominican Republic,emerging
+DZA,Algeria,emerging
+ECU,Ecuador,emerging
+EGY,"Egypt, Arab Rep.",emerging
+ESP,Spain,advanced
+EST,Estonia,advanced
+ETH,Ethiopia,emerging
+FIN,Finland,advanced
+FJI,Fiji,emerging
+FRA,France,advanced
+GAB,Gabon,emerging
+GBR,United Kingdom,advanced
+GEO,Georgia,emerging
+GHA,Ghana,emerging
+GIN,Guinea,emerging
+GMB,"Gambia, The",emerging
+GNB,Guinea-Bissau,emerging
+GNQ,Equatorial Guinea,emerging
+GRC,Greece,advanced
+GRD,Grenada,emerging
+GTM,Guatemala,emerging
+GUY,Guyana,emerging
+HKG,"Hong Kong SAR, China",advanced
+HND,Honduras,emerging
+HRV,Croatia,advanced
+HTI,Haiti,emerging
+HUN,Hungary,emerging
+IDN,Indonesia,emerging
+IND,India,emerging
+IRL,Ireland,advanced
+IRN,"Iran, Islamic Rep.",emerging
+IRQ,Iraq,emerging
+ISL,Iceland,advanced
+ISR,Israel,advanced
+ITA,Italy,advanced
+JAM,Jamaica,emerging
+JOR,Jordan,emerging
+JPN,Japan,advanced
+KAZ,Kazakhstan,emerging
+KEN,Kenya,emerging
+KGZ,Kyrgyz Republic,emerging
+KHM,Cambodia,emerging
+KIR,Kiribati,emerging
+KNA,St. Kitts and Nevis,emerging
+KOR,"Korea, Rep.",advanced
+KWT,Kuwait,emerging
+LAO,"Lao, PDR",emerging
+LBN,Lebanon,emerging
+LBR,Liberia,emerging
+LBY,Libya,emerging
+LCA,St. Lucia,emerging
+LKA,Sri Lanka,emerging
+LSO,Lesotho,emerging
+LTU,Lithuania,advanced
+LUX,Luxembourg,advanced
+LVA,Latvia,advanced
+MAC,"Macao SAR, China",advanced
+MAR,Morocco,emerging
+MDA,"Moldova, Rep.",emerging
+MDG,Madagascar,emerging
+MDV,Maldives,emerging
+MEX,Mexico,emerging
+MKD,North Macedonia,emerging
+MLI,Mali,emerging
+MLT,Malta,advanced
+MMR,Myanmar,emerging
+MNE,Montenegro,emerging
+MNG,Mongolia,emerging
+MOZ,Mozambique,emerging
+MRT,Mauritania,emerging
+MSR,Montserratit,emerging
+MUS,Mauritius,emerging
+MWI,Malawi,emerging
+MYS,Malaysia,emerging
+NAM,Namibia,emerging
+NCL,New Caledonia,emerging
+NER,Niger,emerging
+NGA,Nigeria,emerging
+NIC,Nicaragua,emerging
+NLD,Netherlands,advanced
+NOR,Norway,advanced
+NPL,Nepal,emerging
+OMN,Oman,emerging
+PAK,Pakistan,emerging
+PAN,Panama,emerging
+PER,Peru,emerging
+PHL,Philippines,emerging
+POL,Poland,emerging
+PRI,Puerto Rico,advanced
+PRT,Portugal,advanced
+PRY,Paraguay,emerging
+PSE,West Bank and Gaza,emerging
+QAT,Qatar,emerging
+ROU,Romania,emerging
+RUS,Russian Federation,emerging
+RWA,Rwanda,emerging
+SAU,Saudi Arabia,emerging
+SDN,Sudan,emerging
+SEN,Senegal,emerging
+SGP,Singapore,advanced
+SLB,Solomon Islands,emerging
+SLE,Sierra Leone,emerging
+SLV,El Salvador,emerging
+SMR,San Marino,advanced
+SRB,Serbia,emerging
+SSD,South Sudan,emerging
+STP,Sao Tome and Principe,emerging
+SUR,Suriname,emerging
+SVK,Slovakia,advanced
+SVN,Slovenia,advanced
+SWE,Sweden,advanced
+SWZ,Eswatini,emerging
+SYC,Seychelles,emerging
+SYR,Syrian Arab Republic,emerging
+TCD,Chad,emerging
+TGO,Togo,emerging
+THA,Thailand,emerging
+TJK,Tajikistan,emerging
+TLS,Timor-Leste,emerging
+TON,Tonga,emerging
+TTO,Trinidad and Tobago,emerging
+TUN,Tunisia,emerging
+TUR,Turkey,emerging
+TWN,Taiwan,advanced
+TZA,"Tanzania, United Rep.",emerging
+UGA,Uganda,emerging
+UKR,Ukraine,emerging
+URY,Uruguay,emerging
+USA,United States,advanced
+UZB,Uzbekistan,emerging
+VCT,St. Vincent and the Grenadines,emerging
+VEN,"Venezuela, RB",emerging
+VGB,British Virgin Islands,emerging
+VNM,Vietnam,emerging
+WSM,Samoa,emerging
+XKX,Kosovo,emerging
+YEM,"Yemen, Rep.",emerging
+ZAF,South Africa,emerging
+ZMB,Zambia,emerging
+ZWE,Zimbabwe,emerging
