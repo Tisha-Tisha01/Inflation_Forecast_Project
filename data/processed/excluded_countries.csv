@@ -1,0 +1,10 @@
+iso3,country,group,reason
+DJI,Djibouti,emerging,workbook series was a copy of Czechia; no other source
+GAB,Gabon,emerging,workbook series was a copy of Finland; no other source
+NCL,New Caledonia,emerging,no CPI data in the World Bank file
+PRI,Puerto Rico,advanced,no CPI data in the World Bank file
+TWN,Taiwan,advanced,no CPI data in the World Bank file
+VGB,British Virgin Islands,emerging,workbook holds an inflation rate with only 29 months
+AUS,Australia,advanced,not in the World Bank monthly sheet (Australia and New Zealand historically published quarterly CPI)
+NZL,New Zealand,advanced,not in the World Bank monthly sheet (Australia and New Zealand historically published quarterly CPI)
+AND,Andorra,advanced,not in the World Bank monthly sheet (Australia and New Zealand historically published quarterly CPI)

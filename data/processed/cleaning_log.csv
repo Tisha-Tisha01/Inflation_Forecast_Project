@@ -1,0 +1,10 @@
+step,rule,rows,countries
+load,World Bank hcpi_m rows (countries + notes),186,
+clean,"keep real country rows with an index series (drops footnote row and VGB, which holds a rate)",184,184.0
+clean,country-month observations with a CPI index,58598,183.0
+clean,"drop series that are copies of another country (USA, GAB, DJI)",1737,3.0
+clean,add United States CPI-U (FRED CPIAUCNS) over the same date range,663,1.0
+calendar,months inserted as explicit gaps inside a country's observed span,210,7.0
+calendar,country-months with year-on-year inflation,55346,181.0
+sample,"complete cases: all predictors, the target and current inflation observed",51971,181.0
+flag,"rows flagged extreme (|inflation| > 50% in t-1 or t+6); kept in the file, excluded in modelling",1727,35.0
