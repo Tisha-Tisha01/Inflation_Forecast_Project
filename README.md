@@ -15,6 +15,10 @@ data/processed/    tables created by notebook 02
 data/README.md     sources, variable definitions, exclusions, limitations
 notebooks/         01_get_data -> 02_clean_data -> 03_model -> 04_figures ->
                    05_extensions (run in this order)
+src/inflation_tools.py
+                   shared code imported by the notebooks (paths, predictors, models,
+                   error measures, Diebold-Mariano test, figure style)
+pyproject.toml     makes src/inflation_tools.py installable, so notebooks can import it
 results/tables/    every number in the paper (CSV)
 results/figures/   every figure of the paper (PNG)
 results/Results_summary.pdf
@@ -24,6 +28,7 @@ results/Results_summary.pdf
 ## How to reproduce
 
 ```bash
+# from the project folder: installs the packages and the shared module (pip install -e .)
 pip install -r requirements.txt
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace \
@@ -31,7 +36,9 @@ jupyter nbconvert --to notebook --execute --inplace \
     04_figures.ipynb 05_extensions.ipynb
 ```
 
-Each notebook runs top to bottom from a fresh kernel; 03 and 05 take about 5 and 7 minutes on two CPU cores. All random processes
+Run `pip install -r requirements.txt` once, from the project folder, before opening the notebooks; after that the
+notebooks find the project folder by themselves, whichever folder they are started from (for example `/files` on
+Nuvolos). Each notebook runs top to bottom from a fresh kernel; 03 and 05 take about 5 and 7 minutes on two CPU cores. All random processes
 use a fixed seed. Notebook 01 only checks the raw files and, if `REFRESH_FRED = True`, re-downloads the US CPI.
 
 ## Design in one paragraph
