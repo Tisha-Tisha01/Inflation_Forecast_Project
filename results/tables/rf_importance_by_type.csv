@@ -1,0 +1,7 @@
+features,predictor_type,importance
+inflation_only,emerging dummy,0.0040180978879379
+inflation_only,inflation history,0.995981902112062
+inflation_plus_commodities,emerging dummy,0.0123225535547409
+inflation_plus_commodities,food prices,0.058040735116448694
+inflation_plus_commodities,inflation history,0.9101262936163388
+inflation_plus_commodities,oil and energy prices,0.0195104177124709
