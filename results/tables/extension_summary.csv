@@ -1,0 +1,4 @@
+variant,column,mae_all,mae_advanced,mae_emerging,gain_all_pct,gain_advanced_pct,gain_emerging_pct
+Benchmark,benchmark,2.212460235227769,1.2754593193364745,2.476804640490805,0.0,0.0,0.0
+Main model (notebook 03),fixed|level|inflation_plus_commodities|random_forest,2.073172686369076,1.0864812950745808,2.3515356469450506,6.295595583635594,14.816468184983334,5.0576856768538185
+Selected extension,annual|change|inflation_plus_commodities|gradient_boosting,1.9963137124397092,1.1237962757214337,2.2424661963692754,9.769509948539612,11.89085698898963,9.461321264122502

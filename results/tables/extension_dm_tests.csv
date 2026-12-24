@@ -1,0 +1,154 @@
+group,estimation,target,features,model,against,mean_abs_loss_gain,dm_stat,p_value
+all,fixed,level,inflation_only,ridge,benchmark,-0.024432448916545304,-0.45366958344619623,0.6506255534521321
+all,fixed,level,inflation_only,ridge,main random forest,-0.17114426198536778,-6.001544451243508,1.0876854750208054e-08
+all,fixed,level,inflation_only,random_forest,benchmark,0.03797539599277155,0.5409729261309069,0.5892102773488994
+all,fixed,level,inflation_only,random_forest,main random forest,-0.10873641707605095,-4.754643899140474,4.119341050046188e-06
+all,fixed,level,inflation_only,gradient_boosting,benchmark,0.12847626016999797,1.8257050495308085,0.0695895192179028
+all,fixed,level,inflation_only,gradient_boosting,main random forest,-0.018235552898824513,-0.5892450139368718,0.5564525123822506
+all,fixed,level,inflation_plus_commodities,ridge,benchmark,0.030216595687635968,0.4904465966210598,0.6244287916305584
+all,fixed,level,inflation_plus_commodities,ridge,main random forest,-0.11649521738118651,-3.4001471682258755,0.0008333036858301224
+all,fixed,level,inflation_plus_commodities,random_forest,benchmark,0.1467118130688225,2.621206711583709,0.009528706831524403
+all,fixed,level,inflation_plus_commodities,gradient_boosting,benchmark,0.1931731566379289,3.31546889208429,0.0011111003836579147
+all,fixed,level,inflation_plus_commodities,gradient_boosting,main random forest,0.04646134356910641,2.7103773848871375,0.0073859591739546815
+all,annual,level,inflation_plus_commodities,ridge,benchmark,0.10326496196502953,1.7939283520559837,0.07454121775809686
+all,annual,level,inflation_plus_commodities,ridge,main random forest,-0.043446851103792955,-1.494482442153922,0.13684031314161293
+all,annual,level,inflation_plus_commodities,random_forest,benchmark,0.2031914274656717,3.619807879282259,0.00038522059395607045
+all,annual,level,inflation_plus_commodities,random_forest,main random forest,0.056479614396849225,3.367899019004791,0.0009303956164321558
+all,annual,level,inflation_plus_commodities,gradient_boosting,benchmark,0.23416678173975733,4.007183430169905,9.05852967438836e-05
+all,annual,level,inflation_plus_commodities,gradient_boosting,main random forest,0.08745496867093484,3.4474714689902712,0.0007078515013729803
+all,fixed,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.18781566756209533,3.292721189856451,0.0011992636351836339
+all,fixed,level,inflation_plus_commodities,avg_rf_gb,main random forest,0.04110385449327284,4.713407011361235,4.932994762008036e-06
+all,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.18107176807402503,3.1938006001811687,0.0016638519907417049
+all,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.03435995500520254,2.9842718405452944,0.0032467709397088207
+all,annual,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.23254690031772646,4.071470410127353,7.04991642443975e-05
+all,annual,level,inflation_plus_commodities,avg_rf_gb,main random forest,0.08583508724890394,4.219099662031689,3.920846975136172e-05
+all,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.22720211581740146,4.075681398006355,6.934386433066209e-05
+all,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.08049030274857896,4.104862001623508,6.182045011016157e-05
+all,fixed,change,inflation_only,ridge,benchmark,0.013321060029632731,0.2741909577470268,0.784259426261706
+all,fixed,change,inflation_only,ridge,main random forest,-0.1333907530391898,-4.818410811640383,3.11055416113426e-06
+all,fixed,change,inflation_only,random_forest,benchmark,0.060541916314902744,1.0226633082043595,0.3078706661845383
+all,fixed,change,inflation_only,random_forest,main random forest,-0.08616989675391977,-4.980677407801597,1.5043493017952159e-06
+all,fixed,change,inflation_only,gradient_boosting,benchmark,0.1441818198490506,2.1866063062347987,0.03009070178346729
+all,fixed,change,inflation_only,gradient_boosting,main random forest,-0.0025299932197718937,-0.08932300019766004,0.9289267789776994
+all,fixed,change,inflation_plus_commodities,ridge,benchmark,0.06476060838704167,1.144759375198933,0.2538632253795936
+all,fixed,change,inflation_plus_commodities,ridge,main random forest,-0.08195120468178081,-2.614428398998737,0.009712484212204942
+all,fixed,change,inflation_plus_commodities,random_forest,benchmark,0.11225209501355579,2.4023090417215567,0.017332152760465735
+all,fixed,change,inflation_plus_commodities,random_forest,main random forest,-0.0344597180552667,-2.2550546282169845,0.025361927939492324
+all,fixed,change,inflation_plus_commodities,gradient_boosting,benchmark,0.17851547188566172,3.121033000513133,0.002106816076229645
+all,fixed,change,inflation_plus_commodities,gradient_boosting,main random forest,0.03180365881683922,1.9291771671653608,0.055317457050622076
+all,annual,change,inflation_plus_commodities,ridge,benchmark,0.11154414155924673,2.052037944647592,0.04164696142152735
+all,annual,change,inflation_plus_commodities,ridge,main random forest,-0.035167671509575754,-1.2442834587719676,0.21504976457465075
+all,annual,change,inflation_plus_commodities,random_forest,benchmark,0.17578879719112744,3.465098191880367,0.0006658260836525098
+all,annual,change,inflation_plus_commodities,random_forest,main random forest,0.029076984122304934,1.4611606612461543,0.14575436936332764
+all,annual,change,inflation_plus_commodities,gradient_boosting,benchmark,0.22034489520587444,3.7630881299612704,0.00022841546250296219
+all,annual,change,inflation_plus_commodities,gradient_boosting,main random forest,0.07363308213705194,2.8197409088523964,0.005357602147306739
+all,fixed,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.17295001740506802,3.3366447096748786,0.0010344965564637043
+all,fixed,change,inflation_plus_commodities,avg_rf_gb,main random forest,0.02623820433624551,2.37188637371999,0.01877735631738009
+all,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.17106027130280957,3.3202172480034844,0.001093476654500325
+all,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.024348458233987076,1.8394643541077673,0.06753157532776544
+all,annual,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.21776315850086791,4.035324638052866,8.119993403687964e-05
+all,annual,change,inflation_plus_commodities,avg_rf_gb,main random forest,0.07105134543204548,3.4691271289752996,0.0006565545520968996
+all,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.21569627070219718,4.108833813391109,6.085879383910253e-05
+all,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.0689844576333747,3.390319678087139,0.0008618389263155279
+advanced,fixed,level,inflation_only,ridge,benchmark,0.05260771242627912,0.6845825541258197,0.4945078795913149
+advanced,fixed,level,inflation_only,ridge,main random forest,-0.13578904086489443,-3.127050354178732,0.0020664133775447624
+advanced,fixed,level,inflation_only,random_forest,benchmark,0.11818644166999452,1.3066003176331047,0.1930532725518901
+advanced,fixed,level,inflation_only,random_forest,main random forest,-0.07021031162117906,-2.442250360262984,0.015584570496367522
+advanced,fixed,level,inflation_only,gradient_boosting,benchmark,0.1278401054383799,1.3743830837546804,0.17107030711001214
+advanced,fixed,level,inflation_only,gradient_boosting,main random forest,-0.06055664785279368,-1.3814212139968078,0.16890070372639365
+advanced,fixed,level,inflation_plus_commodities,ridge,benchmark,0.0912347213776027,1.0013009378605893,0.31805600174014903
+advanced,fixed,level,inflation_plus_commodities,ridge,main random forest,-0.09716203191357084,-2.204747915467716,0.028768286689714095
+advanced,fixed,level,inflation_plus_commodities,random_forest,benchmark,0.18839675329117356,2.3466812309901925,0.020054181949058503
+advanced,fixed,level,inflation_plus_commodities,gradient_boosting,benchmark,0.1670979193054809,2.2016095577679886,0.028993378457609298
+advanced,fixed,level,inflation_plus_commodities,gradient_boosting,main random forest,-0.021298833985692673,-0.9342098911531547,0.35147556896224996
+advanced,annual,level,inflation_plus_commodities,ridge,benchmark,0.1532200291415399,1.7900794798207433,0.07516022542253009
+advanced,annual,level,inflation_plus_commodities,ridge,main random forest,-0.03517672414963367,-0.9474702200468663,0.34469829414955977
+advanced,annual,level,inflation_plus_commodities,random_forest,benchmark,0.1711212107632381,2.08448831075263,0.03855948096062645
+advanced,annual,level,inflation_plus_commodities,random_forest,main random forest,-0.017275542527935433,-1.3882312169173492,0.16682130564483222
+advanced,annual,level,inflation_plus_commodities,gradient_boosting,benchmark,0.17640655614002881,2.160531434244292,0.032083550750522605
+advanced,annual,level,inflation_plus_commodities,gradient_boosting,main random forest,-0.011990197151144756,-0.44259296048045144,0.6586036287719748
+advanced,fixed,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.18846549134973997,2.415844298296547,0.016721427393917132
+advanced,fixed,level,inflation_plus_commodities,avg_rf_gb,main random forest,6.873805856639498e-05,0.006303786354787368,0.9949774789871224
+advanced,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.2067282731949687,2.527066852735629,0.012382959898855406
+advanced,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.018331519903795133,1.116384392926537,0.26577944916647556
+advanced,annual,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.18319853011993328,2.249271610891857,0.025734714757257526
+advanced,annual,level,inflation_plus_commodities,avg_rf_gb,main random forest,-0.005198223171240273,-0.2868798918001567,0.7745417407067325
+advanced,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.20810899172671116,2.55554096344089,0.011448081074988625
+advanced,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.019712238435537606,0.9396167154653285,0.34870195807768867
+advanced,fixed,change,inflation_only,ridge,benchmark,0.0525412685488009,0.7365438576552175,0.4623804075976954
+advanced,fixed,change,inflation_only,ridge,main random forest,-0.13585548474237263,-3.259730891963939,0.0013387570015608308
+advanced,fixed,change,inflation_only,random_forest,benchmark,0.13136460901510633,1.7849423161261635,0.07599301597475261
+advanced,fixed,change,inflation_only,random_forest,main random forest,-0.05703214427606723,-1.8236149943847948,0.06990662067627307
+advanced,fixed,change,inflation_only,gradient_boosting,benchmark,0.13095714948603934,1.4945368897042939,0.1368261028277029
+advanced,fixed,change,inflation_only,gradient_boosting,main random forest,-0.057439603805134236,-1.392383458515761,0.16556299851379652
+advanced,fixed,change,inflation_plus_commodities,ridge,benchmark,0.09829310340556936,1.1336246013893432,0.25849384602663283
+advanced,fixed,change,inflation_plus_commodities,ridge,main random forest,-0.0901036498856042,-2.1962107944224547,0.029384171057545982
+advanced,fixed,change,inflation_plus_commodities,random_forest,benchmark,0.13128926196917845,2.111400663838955,0.03614977563089461
+advanced,fixed,change,inflation_plus_commodities,random_forest,main random forest,-0.05710749132199511,-2.0319371673372864,0.04366343033124109
+advanced,fixed,change,inflation_plus_commodities,gradient_boosting,benchmark,0.1473814338011461,1.9459817154294916,0.05324952503089375
+advanced,fixed,change,inflation_plus_commodities,gradient_boosting,main random forest,-0.04101531949002746,-2.127789934669361,0.034746653587934606
+advanced,annual,change,inflation_plus_commodities,ridge,benchmark,0.14864959021496305,1.797747402282253,0.07393116433953217
+advanced,annual,change,inflation_plus_commodities,ridge,main random forest,-0.03974716307621052,-1.1052420433327794,0.27056331529850963
+advanced,annual,change,inflation_plus_commodities,random_forest,benchmark,0.1283882024535981,1.8112310824179982,0.0718101257290682
+advanced,annual,change,inflation_plus_commodities,random_forest,main random forest,-0.060008550837575454,-2.9361463918514925,0.00376733648399985
+advanced,annual,change,inflation_plus_commodities,gradient_boosting,benchmark,0.15107791850007737,1.8613998481392329,0.06435533067317833
+advanced,annual,change,inflation_plus_commodities,gradient_boosting,main random forest,-0.0373188347910962,-1.3574969181267167,0.1763614525852295
+advanced,fixed,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.161335582818831,2.353925185880368,0.019679617733880272
+advanced,fixed,change,inflation_plus_commodities,avg_rf_gb,main random forest,-0.02706117047234254,-1.3735373799357284,0.17133241750442596
+advanced,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.1822628806867466,2.463588459314395,0.014716567970397332
+advanced,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,-0.006133872604426986,-0.30266954155206827,0.7624991307523759
+advanced,annual,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.15631341942481763,2.0744534478802485,0.03949258814716239
+advanced,annual,change,inflation_plus_commodities,avg_rf_gb,main random forest,-0.03208333386635593,-1.5690554858617773,0.11843112111042542
+advanced,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.18452747346963794,2.4190812911514747,0.016578224824941534
+advanced,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,-0.003869279821535638,-0.17460548509280457,0.8615903303955621
+emerging,fixed,level,inflation_only,ridge,benchmark,-0.04558157799872648,-0.8556292068617762,0.3933662396227575
+emerging,fixed,level,inflation_only,ridge,main random forest,-0.1826158453119199,-5.596161123809123,8.269026285923076e-08
+emerging,fixed,level,inflation_only,random_forest,benchmark,0.017589912810266218,0.2592522647791696,0.7957435913167068
+emerging,fixed,level,inflation_only,random_forest,main random forest,-0.11944435450292719,-4.7273127715441765,4.642648175456898e-06
+emerging,fixed,level,inflation_only,gradient_boosting,benchmark,0.13039472952800973,1.9417192379406951,0.053767793127456276
+emerging,fixed,level,inflation_only,gradient_boosting,main random forest,-0.006639537785183687,-0.21893406667531098,0.8269550874468927
+emerging,fixed,level,inflation_plus_commodities,ridge,benchmark,0.015732330955072024,0.2752349281002128,0.7834586074918533
+emerging,fixed,level,inflation_plus_commodities,ridge,main random forest,-0.12130193635812139,-3.5462704103657163,0.0005007735320317064
+emerging,fixed,level,inflation_plus_commodities,random_forest,benchmark,0.13703426731319338,2.630241537681706,0.009288613302918414
+emerging,fixed,level,inflation_plus_commodities,gradient_boosting,benchmark,0.20265792604501026,3.6149528887540923,0.00039199929064137606
+emerging,fixed,level,inflation_plus_commodities,gradient_boosting,main random forest,0.06562365873181684,3.9148613480073755,0.0001291731013803865
+emerging,annual,level,inflation_plus_commodities,ridge,benchmark,0.09213175055651054,1.7644042133331974,0.07939864716530343
+emerging,annual,level,inflation_plus_commodities,ridge,main random forest,-0.044902516756682845,-1.5548373591775233,0.1217811655302754
+emerging,annual,level,inflation_plus_commodities,random_forest,benchmark,0.2148030627416262,4.156147005903969,5.044811155929807e-05
+emerging,annual,level,inflation_plus_commodities,random_forest,main random forest,0.07776879542843282,3.927450208972614,0.00012311575015555576
+emerging,annual,level,inflation_plus_commodities,gradient_boosting,benchmark,0.2524976621685587,4.645480370879967,6.622385001930908e-06
+emerging,annual,level,inflation_plus_commodities,gradient_boosting,main random forest,0.11546339485536525,4.462781101856331,1.4403911379856638e-05
+emerging,fixed,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.18969663354943408,3.5161483820529695,0.0005569329368175779
+emerging,fixed,level,inflation_plus_commodities,avg_rf_gb,main random forest,0.052662366236240675,6.053662849876947,8.326913603085018e-09
+emerging,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.17620457076189486,3.3345913442083086,0.0010417029660367838
+emerging,fixed,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.039170303448701434,3.4319202031008653,0.0007469801726378567
+emerging,annual,level,inflation_plus_commodities,avg_rf_gb,benchmark,0.2487423410906662,4.7149461725198405,4.900014297648525e-06
+emerging,annual,level,inflation_plus_commodities,avg_rf_gb,main random forest,0.11170807377747281,5.109052930811471,8.369408130981526e-07
+emerging,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.23502610873975102,4.6132844333552665,7.606422959050008e-06
+emerging,annual,level,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.0979918414265576,4.822526931679241,3.054390077750213e-06
+emerging,fixed,change,inflation_only,ridge,benchmark,0.002808898668905725,0.05978106421149778,0.9523978326430849
+emerging,fixed,change,inflation_only,ridge,main random forest,-0.1342253686442877,-4.473967252249397,1.37434558002969e-05
+emerging,fixed,change,inflation_only,random_forest,benchmark,0.04225352887510274,0.7208719897003554,0.47194469918990545
+emerging,fixed,change,inflation_only,random_forest,main random forest,-0.09478073843809065,-4.586155563779693,8.543728485133073e-06
+emerging,fixed,change,inflation_only,gradient_boosting,benchmark,0.14937879088286327,2.3837435022248217,0.018201909928446725
+emerging,fixed,change,inflation_only,gradient_boosting,main random forest,0.012344523569669849,0.4369181661820283,0.6627062781335293
+emerging,fixed,change,inflation_plus_commodities,ridge,benchmark,0.05810289863947872,1.1309588186787876,0.2596111719274594
+emerging,fixed,change,inflation_plus_commodities,ridge,main random forest,-0.07893136867371468,-2.560529230137995,0.01129096772121807
+emerging,fixed,change,inflation_plus_commodities,random_forest,benchmark,0.10826440325229034,2.3961022026809102,0.01761875086158793
+emerging,fixed,change,inflation_plus_commodities,random_forest,main random forest,-0.028769864060903066,-1.838999847602928,0.0676002174677095
+emerging,fixed,change,inflation_plus_commodities,gradient_boosting,benchmark,0.18926632103746283,3.4763666530425197,0.0006401982410033646
+emerging,fixed,change,inflation_plus_commodities,gradient_boosting,main random forest,0.052232053724269444,2.906489438228742,0.004125144774688838
+emerging,annual,change,inflation_plus_commodities,ridge,benchmark,0.1040851889920284,2.127592403595386,0.034763281328696216
+emerging,annual,change,inflation_plus_commodities,ridge,main random forest,-0.032949078321165,-1.1745274444932108,0.2417705349909567
+emerging,annual,change,inflation_plus_commodities,random_forest,benchmark,0.1914406148578455,4.0130627689568765,8.854288526483067e-05
+emerging,annual,change,inflation_plus_commodities,random_forest,main random forest,0.05440634754465211,2.397255650825107,0.017565176080865497
+emerging,annual,change,inflation_plus_commodities,gradient_boosting,benchmark,0.24197275284292524,4.455695342446793,1.4837950041535208e-05
+emerging,annual,change,inflation_plus_commodities,gradient_boosting,main random forest,0.10493848552973187,3.7097651528369493,0.00027795033680533265
+emerging,fixed,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.17791813571754747,3.577357462171788,0.00044842702573966164
+emerging,fixed,change,inflation_plus_commodities,avg_rf_gb,main random forest,0.040883868404354054,3.264820354295388,0.0013162949663161339
+emerging,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.17005655195125188,3.532993238842036,0.0005248374474966511
+emerging,fixed,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.03302228463805848,2.365861382875238,0.01907586300316333
+emerging,annual,change,inflation_plus_commodities,avg_rf_gb,benchmark,0.2374290936809816,4.726092521469921,4.6674508398236725e-06
+emerging,annual,change,inflation_plus_commodities,avg_rf_gb,main random forest,0.10039482636778824,4.363867073396917,2.173377549752331e-05
+emerging,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,benchmark,0.226957664478742,4.723198400220201,4.726789299303036e-06
+emerging,annual,change,inflation_plus_commodities,avg_rf_gb_ridge,main random forest,0.0899233971655486,4.127291698311837,5.65741486293625e-05

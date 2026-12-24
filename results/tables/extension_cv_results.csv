@@ -1,0 +1,110 @@
+target,features,model,params,cv_mae,selected
+none,all,benchmark,{},2.450079365204484,True
+level,inflation_only,ridge,{'alpha': 0.01},2.6711070233504097,False
+level,inflation_only,ridge,{'alpha': 0.02848035868435802},2.6710946009515366,False
+level,inflation_only,ridge,{'alpha': 0.08111308307896872},2.671059317857376,False
+level,inflation_only,ridge,{'alpha': 0.23101297000831592},2.6709595264981356,False
+level,inflation_only,ridge,{'alpha': 0.6579332246575679},2.67068086607877,False
+level,inflation_only,ridge,{'alpha': 1.873817422860383},2.669931632177218,False
+level,inflation_only,ridge,{'alpha': 5.336699231206307},2.6681137785692375,False
+level,inflation_only,ridge,{'alpha': 15.199110829529332},2.6647765195912125,False
+level,inflation_only,ridge,{'alpha': 43.28761281083057},2.6627668006909575,True
+level,inflation_only,ridge,{'alpha': 123.28467394420659},2.6771380854258706,False
+level,inflation_only,ridge,{'alpha': 351.11917342151276},2.7456825431832277,False
+level,inflation_only,ridge,{'alpha': 1000.0},2.943183150421566,False
+level,inflation_only,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.5}",2.406433872845424,False
+level,inflation_only,random_forest,"{'min_samples_leaf': 10, 'max_features': 1.0}",2.4257154565208614,False
+level,inflation_only,random_forest,"{'min_samples_leaf': 30, 'max_features': 0.5}",2.389847728215822,False
+level,inflation_only,random_forest,"{'min_samples_leaf': 30, 'max_features': 1.0}",2.388947798138426,True
+level,inflation_only,random_forest,"{'min_samples_leaf': 100, 'max_features': 0.5}",2.4691324658346523,False
+level,inflation_only,random_forest,"{'min_samples_leaf': 100, 'max_features': 1.0}",2.4563235011027285,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.379858494719245,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.3503780052870833,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.372184450414767,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.347954861199658,True
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.396964389249303,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.3631997427519353,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.410883249875785,False
+level,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.3586912768116295,False
+level,inflation_plus_commodities,ridge,{'alpha': 0.01},2.6700442525868953,False
+level,inflation_plus_commodities,ridge,{'alpha': 0.02848035868435802},2.6700109453996053,False
+level,inflation_plus_commodities,ridge,{'alpha': 0.08111308307896872},2.669916755729488,False
+level,inflation_plus_commodities,ridge,{'alpha': 0.23101297000831592},2.6696538487135735,False
+level,inflation_plus_commodities,ridge,{'alpha': 0.6579332246575679},2.6689476475573537,False
+level,inflation_plus_commodities,ridge,{'alpha': 1.873817422860383},2.6672182944235567,False
+level,inflation_plus_commodities,ridge,{'alpha': 5.336699231206307},2.6639552501953006,False
+level,inflation_plus_commodities,ridge,{'alpha': 15.199110829529332},2.6595249860485137,False
+level,inflation_plus_commodities,ridge,{'alpha': 43.28761281083057},2.6582818461931352,True
+level,inflation_plus_commodities,ridge,{'alpha': 123.28467394420659},2.6762895880318354,False
+level,inflation_plus_commodities,ridge,{'alpha': 351.11917342151276},2.755700852359214,False
+level,inflation_plus_commodities,ridge,{'alpha': 1000.0},2.9749058786866476,False
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.5}",2.426012262824322,False
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 10, 'max_features': 1.0}",2.4421872513920784,False
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 30, 'max_features': 0.5}",2.4116399398035275,True
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 30, 'max_features': 1.0}",2.413115516544215,False
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 100, 'max_features': 0.5}",2.484506602534444,False
+level,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 100, 'max_features': 1.0}",2.4613412492951126,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.390108763064425,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.349209826270901,True
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.377988261402203,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.3516541254394223,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.4126127802845017,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.361790284005252,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.4051052435899143,False
+level,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.364679894445607,False
+change,inflation_only,ridge,{'alpha': 0.01},2.671043706750227,False
+change,inflation_only,ridge,{'alpha': 0.02848035868435802},2.6709143589171247,False
+change,inflation_only,ridge,{'alpha': 0.08111308307896872},2.6705466694864013,False
+change,inflation_only,ridge,{'alpha': 0.23101297000831592},2.6695050987927784,False
+change,inflation_only,ridge,{'alpha': 0.6579332246575679},2.666588695952166,False
+change,inflation_only,ridge,{'alpha': 1.873817422860383},2.6586334386241774,False
+change,inflation_only,ridge,{'alpha': 5.336699231206307},2.6386382794484122,False
+change,inflation_only,ridge,{'alpha': 15.199110829529332},2.595744469169899,False
+change,inflation_only,ridge,{'alpha': 43.28761281083057},2.5277487181028366,False
+change,inflation_only,ridge,{'alpha': 123.28467394420659},2.4527581402839314,False
+change,inflation_only,ridge,{'alpha': 351.11917342151276},2.410874948513968,False
+change,inflation_only,ridge,{'alpha': 1000.0},2.3875026096399408,True
+change,inflation_only,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.5}",2.4697328813861565,False
+change,inflation_only,random_forest,"{'min_samples_leaf': 10, 'max_features': 1.0}",2.523243862236257,False
+change,inflation_only,random_forest,"{'min_samples_leaf': 30, 'max_features': 0.5}",2.402859189924039,False
+change,inflation_only,random_forest,"{'min_samples_leaf': 30, 'max_features': 1.0}",2.4257913428456623,False
+change,inflation_only,random_forest,"{'min_samples_leaf': 100, 'max_features': 0.5}",2.378715373127896,True
+change,inflation_only,random_forest,"{'min_samples_leaf': 100, 'max_features': 1.0}",2.399142730840926,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.377553853161823,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.267558081854971,True
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.3757935268775054,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.270293403089518,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.3968465504685343,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.2710457496090344,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.3926495110983925,False
+change,inflation_only,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.2726524019149883,False
+change,inflation_plus_commodities,ridge,{'alpha': 0.01},2.669982167869342,False
+change,inflation_plus_commodities,ridge,{'alpha': 0.02848035868435802},2.6698341979040707,False
+change,inflation_plus_commodities,ridge,{'alpha': 0.08111308307896872},2.6694139561852177,False
+change,inflation_plus_commodities,ridge,{'alpha': 0.23101297000831592},2.6682267235847466,False
+change,inflation_plus_commodities,ridge,{'alpha': 0.6579332246575679},2.664919876978754,False
+change,inflation_plus_commodities,ridge,{'alpha': 1.873817422860383},2.6560450291976947,False
+change,inflation_plus_commodities,ridge,{'alpha': 5.336699231206307},2.634554503638308,False
+change,inflation_plus_commodities,ridge,{'alpha': 15.199110829529332},2.589912727969616,False
+change,inflation_plus_commodities,ridge,{'alpha': 43.28761281083057},2.520647311991047,False
+change,inflation_plus_commodities,ridge,{'alpha': 123.28467394420659},2.4444778035830046,False
+change,inflation_plus_commodities,ridge,{'alpha': 351.11917342151276},2.40203247501628,False
+change,inflation_plus_commodities,ridge,{'alpha': 1000.0},2.374138196111592,True
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 10, 'max_features': 0.5}",2.484176419173035,False
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 10, 'max_features': 1.0}",2.5624999015346153,False
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 30, 'max_features': 0.5}",2.4155577182878183,False
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 30, 'max_features': 1.0}",2.454757500367499,False
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 100, 'max_features': 0.5}",2.367356484114092,True
+change,inflation_plus_commodities,random_forest,"{'min_samples_leaf': 100, 'max_features': 1.0}",2.3936652726247867,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.3776989666926145,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.271330827527817,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.374117492032517,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.05, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.2729031670258677,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}",2.3770833806548497,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 200}",2.266707896760643,True
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 50}",2.385840767701679,False
+change,inflation_plus_commodities,gradient_boosting,"{'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 200}",2.27151818865376,False
+level,inflation_plus_commodities,avg_rf_gb,equal weights,2.3272951163243096,True
+level,inflation_plus_commodities,avg_rf_gb_ridge,equal weights,2.370145487970886,True
+change,inflation_plus_commodities,avg_rf_gb,equal weights,2.2928738951658367,True
+change,inflation_plus_commodities,avg_rf_gb_ridge,equal weights,2.2984379314995307,True
