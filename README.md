@@ -19,10 +19,13 @@ src/inflation_tools.py
                    shared code imported by the notebooks (paths, predictors, models,
                    error measures, Diebold-Mariano test, figure style)
 pyproject.toml     makes src/inflation_tools.py installable, so notebooks can import it
-results/tables/    every number in the paper (CSV)
-results/figures/   every figure of the paper (PNG)
+results/tables/    every number in the paper (CSV); results/tables/latex/ holds the
+                   paper's tables as LaTeX, written by notebooks 04 and 05
+results/figures/   every figure of the paper (PNG and PDF)
 results/Results_summary.pdf
                    written summary of all results, with key tables and figures
+paper/             the research paper (PDF, SIAM style) and its LaTeX source
+                   (main.tex, references.bib); figures and tables come from results/
 ```
 
 ## How to reproduce
@@ -38,8 +41,11 @@ jupyter nbconvert --to notebook --execute --inplace \
 
 Run `pip install -r requirements.txt` once, from the project folder, before opening the notebooks; after that the
 notebooks find the project folder by themselves, whichever folder they are started from (for example `/files` on
-Nuvolos). Each notebook runs top to bottom from a fresh kernel; 03 and 05 take about 5 and 7 minutes on two CPU cores. All random processes
-use a fixed seed. Notebook 01 only checks the raw files and, if `REFRESH_FRED = True`, re-downloads the US CPI.
+Nuvolos). Each notebook runs top to bottom from a fresh kernel.
+
+**Computing resources.** Everything runs in the course's Nuvolos workspace; no other hardware, cloud service or licence is
+needed. Approximate running times there: notebooks 01, 02 and 04 under a minute each, 03 about 10 minutes, 05 about
+10–15 minutes (about 25–30 minutes in total). All random processes use a fixed seed. Notebook 01 only checks the raw files and, if `REFRESH_FRED = True`, re-downloads the US CPI.
 
 ## Design in one paragraph
 

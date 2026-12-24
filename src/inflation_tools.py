@@ -177,3 +177,20 @@ def save_figure(fig, name, show=True):
     fig.savefig(FIGURES / f"{name}.pdf", bbox_inches="tight")
     if show:
         plt.show()
+
+
+# ---------------------------------------------------------------------------
+# LaTeX tables for the paper: written from the result files, so no number in the paper is typed by hand
+# ---------------------------------------------------------------------------
+LATEX = TABLES / "latex"
+
+
+def write_latex_table(name, header, rows, align):
+    """Write a booktabs `tabular` to results/tables/latex/<name>.tex. A row equal to "midrule" draws a rule."""
+    LATEX.mkdir(parents=True, exist_ok=True)
+    lines = [r"\begin{tabular}{" + align + "}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
+    for r in rows:
+        lines.append(r"\midrule" if r == "midrule" else " & ".join(r) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (LATEX / f"{name}.tex").write_text("\n".join(lines) + "\n")
+    return LATEX / f"{name}.tex"
