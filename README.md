@@ -21,14 +21,18 @@ src/inflation_tools.py
 pyproject.toml     makes src/inflation_tools.py installable, so notebooks can import it
 results/tables/    every number in the paper (CSV); results/tables/latex/ holds the
                    paper's tables as LaTeX, written by notebooks 04 and 05
-results/figures/   every figure of the paper (PNG and PDF)
+results/figures/   all figures (PNG), including those used in the paper
 results/Results_summary.pdf
                    written summary of all results, with key tables and figures
-paper/             the research paper (PDF, SIAM style) and its LaTeX source
-                   (main.tex, references.bib); figures and tables come from results/
-Tisha_ProjectPresentation.mp4
-                   15-minute recorded presentation of the project
+paper/Inflation_Paper.pdf
+                   the research paper (SIAM style); its figures and tables come from results/
+project_video/     link to the recorded presentation (also given below)
 ```
+
+## Presentation
+
+The recorded presentation of the project is available on Google Drive:
+https://drive.google.com/file/d/1VI6fjzQTsJLk-ScisCF94_cdLH6Ao3VS/view?usp=sharing
 
 ## How to reproduce
 
@@ -66,9 +70,11 @@ differences averaged across countries within each month. Five robustness runs ar
 | Random forest, inflation only | 2.185 (+1.2%) | 1.157 (+9.3%) | 2.475 (+0.1%) |
 | Random forest, inflation + commodities | **2.073 (+6.3%)** | **1.086 (+14.8%)** | **2.352 (+5.1%)** |
 
-OLS, ridge and PCA regression do not reliably beat the benchmark (gains between −3% and +7%, none significant).
-Only the random forest with commodities is significantly better than the benchmark (Diebold–Mariano p = 0.010 overall).
-Gains are concentrated in 2020–2024. See `results/tables/` for everything else.
+OLS, ridge and PCA regression do not reliably beat the benchmark (gains between −3% and +7%, none significant on
+absolute errors). Only the random forest with commodities is significantly better than the benchmark on absolute errors
+(Diebold–Mariano p = 0.010 overall); on squared errors its advantage is stronger (p < 0.001), and the linear models also
+beat the benchmark overall, i.e. they reduce the largest misses but not the typical one. Gains are concentrated in
+2020–2024 and in high-inflation episodes. See `results/tables/` for everything else.
 
 ## Extensions (notebook 05)
 
@@ -86,11 +92,5 @@ before the evaluation years were scored, and all 26 variants are reported (`resu
 
 The selected extension beats the main model overall (Diebold–Mariano p = 0.005) and in emerging economies
 (p < 0.001), but not in advanced economies (p = 0.18). Yearly re-estimation and gradient boosting help almost
-everywhere; the change target helps in validation but not in the evaluation years. With these changes the gap between
+everywhere; the change target helps gradient boosting in validation but not the tree models in the evaluation years. With these changes the gap between
 advanced and emerging economies narrows from 15% vs 5% to 12% vs 9%.
-
-## Limitations
-
-Commodity prices are global and not adjusted for exchange rates; the emerging group is observed mostly after 2009,
-so many of its countries have no training rows in the main design (see the "seen countries only" check and the
-yearly re-estimation in notebook 05).
