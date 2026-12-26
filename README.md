@@ -26,6 +26,8 @@ results/Results_summary.pdf
                    written summary of all results, with key tables and figures
 paper/             the research paper (PDF, SIAM style) and its LaTeX source
                    (main.tex, references.bib); figures and tables come from results/
+Tisha_ProjectPresentation.mp4
+                   15-minute recorded presentation of the project
 ```
 
 ## How to reproduce

@@ -1,0 +1,520 @@
+% Research paper, Advanced Data Analytics (UNIL / HEC Lausanne), SIAM article style.
+% Compile in the Overleaf "Template for SIAM journals" project (it provides siamart220329.cls and siamplain.bst):
+% upload this file, references.bib and the folders figures/ and tables/, set main.tex as the main document.
+% Every table in tables/ is written by code in the repository (notebooks 04 and 05, results/tables/latex/).
+\documentclass[final,onefignum,onetabnum]{siamart220329}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{url}
+
+% ---------------------------------------------------------------------------------------------------------
+% FILL IN: your full name exactly as registered at the university, and your university e-mail address.
+\newcommand{\authorname}{Tisha}
+\newcommand{\authoremail}{tisha.tisha@unil.ch}
+% ---------------------------------------------------------------------------------------------------------
+
+\newcommand{\repo}{\url{https://github.com/Tisha-Tisha01/Inflation_Forecast_Project}}
+
+\title{Forecasting Headline Inflation Six Months Ahead with Lagged Inflation and Global Commodity Prices:
+Advanced versus Emerging Economies\thanks{Individual project for the course Advanced Data Analytics, HEC Lausanne,
+autumn 2026. Code, data and results: \repo.}}
+\newcommand{\authoraffil}{Faculty of Business and Economics (HEC), University of Lausanne, Switzerland
+(\email{\authoremail})}
+\author{\authorname \\ {\normalfont\small\authoraffil}}
+\headers{Forecasting inflation six months ahead}{\authorname}
+
+\begin{document}
+\maketitle
+
+% =========================================================================================================
+\begin{abstract}
+Can a country's own inflation history and a handful of global commodity prices forecast its headline inflation
+six months ahead better than the simple rule that inflation will stay where it is? I build a monthly panel of
+181 countries (36 advanced, 145 emerging and developing) from the World Bank's Global Database of Inflation and
+its commodity price data, train ordinary least squares, ridge, principal-component regression and a random forest
+on data up to mid-2009, and evaluate every model once on 28{,}772 country-months from January 2010 to September
+2024. Only the random forest with commodity predictors beats the no-change benchmark by a statistically
+significant margin: it lowers the mean absolute error by 6.3\% overall (Diebold--Mariano $p=0.010$), by 14.8\%
+in advanced economies and by 5.1\% in emerging economies. The linear models gain at most about 1\% overall and
+are not significantly better than the benchmark. Most of the random forest's gain comes from the 2020--2024
+inflation surge and from avoiding large misses; in calm years, and for the typical emerging-economy forecast, the
+benchmark is very hard to beat. The ranking survives five robustness checks. A follow-up analysis, carried out
+after the main results were known and reported as such, shows that yearly re-estimation and gradient boosting
+raise the overall gain to about 10\%.
+\end{abstract}
+
+\begin{keywords}
+inflation forecasting, random walk benchmark, random forest, commodity prices, emerging markets,
+Diebold--Mariano test
+\end{keywords}
+
+\begin{MSCcodes}
+62M20, 62P20, 68T05, 91B84
+\end{MSCcodes}
+
+% =========================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The idea for this project came from a short explainer on the 2026 Nobel Memorial Prize in Economic Sciences,
+awarded to Robert Hall and Michael Woodford \cite{dsilva2026}. The article explains how their work put
+expectations at the centre of models of household spending, price setting and central-bank policy
+\cite{hall1978,woodford2003}, links the prize to a Reserve Bank of India rate increase driven partly by
+oil-fuelled inflation, and stresses that inflation is hard to forecast because it depends on expectations and
+because past relationships can break down.
+
+Because monetary policy acts with a delay, what a central bank needs is a forecast of inflation some months
+ahead. Two pieces of information
+are always available when such a forecast is made: the country's own recent inflation, and world commodity
+prices, which are observed daily and feed quickly into fuel and food prices. This paper asks how far these two
+sources alone can take a forecaster, and whether the answer differs between advanced economies, where inflation
+has been low and stable for decades, and emerging economies, where it is higher, more volatile and more exposed
+to food and energy.
+
+The comparison is made against the hardest simple competitor in this literature, the forecast that inflation
+six months from now will equal the latest observed inflation. Four models, each with and without commodity
+predictors, are tuned on data up to mid-2009 and scored once on 2010--2024, a period that includes the calm
+2010s, the pandemic and the 2021--2023 inflation surge.
+
+Only the random forest with commodity predictors beats the benchmark reliably, and its gain is almost three
+times larger in advanced than in emerging economies, concentrated in 2020--2024 and driven by the avoidance of
+large errors. A follow-up analysis that I ran after seeing these results, and that is therefore reported
+separately, suggests that yearly re-estimation and gradient boosting can raise the gain further.
+
+The rest of the paper is organised as follows. Section~\ref{sec:question} states the research question and reviews the
+literature, Section~\ref{sec:method} describes the methodology, Section~\ref{sec:data} the data and how they were cleaned,
+Section~\ref{sec:implementation} the implementation, Section~\ref{sec:results} the results and Section~\ref{sec:conclusion}
+concludes. Appendix~\ref{app:tools} declares the tools used.
+
+% =========================================================================================================
+\section{The research question and the relevant literature}
+\label{sec:question}
+
+\subsection{Research question}
+The paper addresses three related questions.
+\begin{enumerate}
+  \item Can lagged inflation and global commodity prices predict a country's headline inflation six months
+    ahead more accurately than a naive no-change forecast?
+  \item Does the accuracy gain differ between advanced and emerging economies?
+  \item Which of four standard methods (OLS, ridge, PCA regression and random forest) beats the naive benchmark
+    most reliably, and do commodity prices add information beyond inflation's own history?
+\end{enumerate}
+
+\subsection{Related literature}
+\paragraph{The no-change benchmark is hard to beat}
+Atkeson and Ohanian \cite{atkeson2001} showed that, for US inflation after the mid-1980s, forecasts from Phillips
+curve models were no more accurate than the simple forecast that inflation over the next year will equal
+inflation over the past year. Stock and Watson \cite{stock1999,stock2007} documented that the relative
+performance of inflation forecasting models changes over time and that inflation became harder to beat after the
+Great Moderation, because its predictable component shrank. Faust and Wright \cite{faust2013} review the
+literature and conclude that simple benchmarks, including the random walk, remain very competitive at short and
+medium horizons. This is why the no-change forecast is the benchmark here.
+
+\paragraph{Machine learning}
+Medeiros et al.\ \cite{medeiros2021} compare a wide set of machine learning methods for US inflation using a large
+macroeconomic data set and find that random forests deliver the most accurate forecasts, partly because they
+capture non-linear relationships between predictors. Random forests \cite{breiman2001} and gradient boosting
+\cite{friedman2001} are tree ensembles; ridge regression \cite{hoerl1970} and principal-component regression are
+the standard ways of handling correlated predictors in linear models \cite{hastie2009}. This paper differs from
+Medeiros et al.\ in two ways: it uses a deliberately small set of predictors that are available for every country
+in real time, and it pools a large cross-section of countries instead of one economy.
+
+\paragraph{Global factors and commodity prices}
+Ciccarelli and Mojon \cite{ciccarelli2010} show that inflation in industrialised countries shares a large common
+global component and that this component helps forecast national inflation. Gelos and Ustyugova
+\cite{gelos2017} find that commodity price shocks pass through more strongly to inflation in economies with a
+higher share of food in the consumer basket, higher fuel intensity and higher pre-existing inflation, and less
+strongly where central banks are more independent, while Furceri et al.\
+\cite{furceri2016} report that the pass-through of global food prices to domestic inflation is larger in
+emerging and developing economies. These studies suggest that commodity prices should matter more for emerging
+economies. Whether that translates into better forecasts is an empirical question, because higher exposure also
+comes with noisier inflation.
+
+
+% =========================================================================================================
+\section{The methodology applied}
+\label{sec:method}
+
+\subsection{Forecasting set-up}
+Let $\pi_{i,t}$ denote year-on-year headline consumer price inflation (in percent) of country $i$ in month $t$.
+A forecast is made in month $t$ using information up to month $t-1$, because a month's consumer price index is
+published with a lag. The target is inflation six months ahead, $y_{i,t} = \pi_{i,t+6}$, so the forecast reaches
+seven months beyond the latest observed value. The predictor vector $x_{i,t}$ contains two blocks.
+\begin{itemize}
+  \item \emph{Inflation history:} $\pi_{i,t-1}$, $\pi_{i,t-3}$, $\pi_{i,t-12}$ and the three- and six-month
+    changes $\pi_{i,t-1}-\pi_{i,t-4}$ and $\pi_{i,t-1}-\pi_{i,t-7}$.
+  \item \emph{Global commodities:} the percentage change of the Brent crude price over one and three months, of
+    the World Bank energy index over one month and of the World Bank food index over one, three and twelve
+    months, all ending in month $t-1$.
+\end{itemize}
+A dummy for emerging and developing economies is included in both feature sets so that the pooled models can
+allow for different levels. The \emph{inflation-only} set therefore has six predictors and the \emph{inflation +
+commodities} set twelve. One model is estimated for the whole panel rather than one per country, because many
+countries have short histories and because pooling lets the models learn from inflation episodes observed
+elsewhere.
+
+\subsection{Benchmark}
+The benchmark forecast is the latest observed inflation, $\hat y^{B}_{i,t} = \pi_{i,t-1}$, i.e., the random walk
+or no-change forecast of \cite{atkeson2001}. It needs no estimation, is available for every country and is
+known to be difficult to beat (Section~\ref{sec:question}).
+
+\subsection{Models}
+\begin{itemize}
+  \item \emph{OLS} on standardised predictors.
+  \item \emph{Ridge regression}, with penalty $\alpha$ chosen from twelve values between $10^{-2}$ and $10^{3}$ on
+    a logarithmic grid.
+  \item \emph{PCA regression}: the standardised predictors are replaced by their first $k\in\{2,3,4,5,6,8\}$
+    principal components (at most the number of predictors) before OLS.
+  \item \emph{Random forest} with 200 trees, minimum leaf size in $\{10,30,100\}$ and a share of predictors tried
+    at each split in $\{0.5,1.0\}$.
+\end{itemize}
+Standardisation and principal components are fitted on training data only; all models use scikit-learn
+\cite{pedregosa2011}.
+
+\subsection{Sample split and tuning}
+The data are split by calendar date, never at random, because forecasts must only use the past. Models are
+trained on forecast origins from July 1987 to May 2009 and evaluated on forecast origins from January 2010 to
+September 2024. The seven origins from June to December 2009 are left out: the last training targets refer to
+November 2009, so this gap prevents the training targets from overlapping the evaluation period. The test period
+was set before any model was estimated and is used only once, to score the final models.
+
+Hyper-parameters are chosen on the training years only, with an expanding-window cross-validation on calendar
+months: the training months are divided into four consecutive folds, each model is fitted on all months before a
+fold and evaluated on the fold, with a gap of six months between the two, and the setting with the lowest mean
+absolute error across folds is kept. The selected model is then refitted on all training years. Country-months
+in which inflation exceeds 50\% in absolute value at $t-1$ or $t+6$ are excluded from estimation and evaluation:
+hyperinflation episodes have errors orders of magnitude larger than all other observations and would dominate
+every comparison. The threshold is varied in the robustness checks.
+
+\subsection{Evaluation}
+\label{sec:evaluation}
+The main metric is the mean absolute error (MAE) in percentage points (pp), computed over all test
+country-months and separately for advanced and emerging economies. Because the MAE is expressed in the units of
+inflation, a value of 2 means that forecasts miss actual inflation by two percentage points on average. Each
+model is summarised by its gain over the benchmark,
+\begin{equation}
+  \label{eq:gain}
+  \text{gain} = 100 \times \left(1 - \frac{\mathrm{MAE}_{\text{model}}}{\mathrm{MAE}_{\text{benchmark}}}\right),
+\end{equation}
+so a positive gain means the model is more accurate. As secondary measures I report the median absolute error,
+the root mean squared error and the shares of forecasts within one and two percentage points of actual inflation.
+
+Whether a gain is larger than chance is tested with the Diebold--Mariano test \cite{diebold1995}. Errors of
+different countries in the same month are strongly correlated, because they share the same global shocks, so the
+test is applied to the cross-country average loss difference in each month,
+\begin{equation}
+  \label{eq:dm}
+  d_t = \frac{1}{N_t}\sum_{i=1}^{N_t}\Big(|y_{i,t}-\hat y^{B}_{i,t}| - |y_{i,t}-\hat y^{M}_{i,t}|\Big),
+  \qquad
+  \mathrm{DM} = \frac{\bar d}{\sqrt{\widehat{\mathrm{Var}}(\bar d)}},
+\end{equation}
+where $N_t$ is the number of countries in month $t$ and $\bar d$ is the mean of $d_t$ over the $T=177$ test
+months. Six-month-ahead forecasts made in consecutive months overlap, so $d_t$ is autocorrelated; its variance is
+estimated with the Newey--West estimator \cite{newey1987} with five lags, the statistic is multiplied by the
+small-sample correction of Harvey, Leybourne and Newbold \cite{harvey1997} and compared with a $t$ distribution
+with $T-1$ degrees of freedom. The same test compares the random forest with and without commodities.
+
+\subsection{Robustness checks}
+Five variations of the main design are re-estimated from scratch: an extreme-inflation cut-off of 20\% and of
+100\% instead of 50\%; a later split with training up to May 2014 and evaluation from January 2015; a training
+sample that starts in 1972 instead of 1987; and an evaluation restricted to the 127 countries that appear in the
+training years.
+
+\subsection{Follow-up analysis}
+\label{sec:followup-method}
+After the main results had been computed, I examined three changes to the main random forest: (i) predicting
+the change $\pi_{i,t+6}-\pi_{i,t-1}$ instead of the level; (ii) re-estimating the models every January on all data
+dated before June of the previous year; and (iii) a histogram gradient-boosting model that minimises absolute error
+\cite{friedman2001}, plus two equal-weight model averages. Every choice was again made on the training years only,
+the choice between fixed and yearly estimation by a pseudo out-of-sample exercise for January 2003 to May 2009, and
+the selected variant was named before the test years were scored; all 26 variants are reported. Because the search
+for improvements began after the main test results were known, the follow-up is not an independent test, and I
+treat it as exploratory (Section~\ref{sec:followup}).
+
+% =========================================================================================================
+\section{The data set: source and cleaning}
+\label{sec:data}
+
+\subsection{Sources}
+\begin{itemize}
+  \item \emph{Inflation:} monthly headline consumer price indices from the World Bank's Global Database of
+    Inflation \cite{ha2023}, April 2025 version (sheet \texttt{hcpi\_m}), for 183 countries from 1970.
+  \item \emph{Commodities:} monthly Brent crude oil prices and the energy and food price indices from the World
+    Bank's Commodity Markets data (``Pink Sheet''), update of May 2025 \cite{worldbank2025pink}.
+  \item \emph{United States:} the consumer price index for all urban consumers, not seasonally adjusted
+    (CPIAUCNS), from FRED \cite{fred2025cpi}.
+  \item \emph{Country groups:} the International Monetary Fund's classification into advanced economies and
+    emerging market and developing economies \cite{imfgroups}.
+\end{itemize}
+All raw files are stored unchanged in the repository, and the first notebook checks each one against a fixed
+SHA-256 hash.
+
+\subsection{Cleaning}
+The cleaning steps and their effect on the sample are shown in \cref{tab:sample}.
+\begin{itemize}
+  \item \emph{Copied series.} Comparing the series across countries revealed that the workbook's series for the
+    United States, Gabon and Djibouti are exact copies of those of the United Kingdom, Finland and Czechia. Gabon
+    and Djibouti were dropped, and the US series was rebuilt from FRED; for example, US inflation in June 2022 is
+    9.06\%, as published.
+  \item \emph{Unusable or missing series.} The British Virgin Islands (a rate instead of an index, 29 months only),
+    New Caledonia, Puerto Rico and Taiwan have no usable series; Australia, New Zealand and Andorra are absent
+    from the monthly sheet because they publish quarterly or not at all. The advanced group therefore contains
+    36 countries.
+  \item \emph{Calendar.} Each country's series was placed on a complete monthly calendar, so that a gap produces a
+    missing lag instead of a lag computed across the gap; 210 such gap months were inserted in seven countries.
+  \item \emph{Complete cases.} Only country-months for which all predictors, the target and current inflation are
+    observed are kept.
+  \item \emph{Extreme inflation.} Rows with $|\pi|>50\%$ at $t-1$ or $t+6$ are flagged and kept in the file but
+    excluded from modelling. They are concentrated in the 1980s and 1990s (\cref{fig:coverage}b).
+\end{itemize}
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{Construction of the sample. Rows are country-months.}
+  \label{tab:sample}
+  \begin{center}
+    \input{tables/sample_construction.tex}
+  \end{center}
+\end{table}
+
+The resulting modelling sample has 44{,}697 country-months for 181 countries. \Cref{fig:coverage}a shows a
+feature of the data that shapes the analysis: the number of emerging economies with data jumps from about 25 in
+2000 to more than 140 after 2010. The training years are therefore dominated by advanced economies and a minority
+of emerging economies, and 54 of the 181 countries in the test period have no observations in the training years.
+The robustness check on countries seen in training addresses this.
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig1_data_coverage.pdf}
+  \caption{(a) Number of countries with a complete observation, by group; the shaded area is the test period.
+    (b) Share of country-months with $|\pi|>50\%$, by year.}
+  \label{fig:coverage}
+\end{figure}
+
+Two limitations of the data should be kept in mind: commodity prices are global, identical across countries in
+a month and measured in US dollars, so they capture world shocks but not a country's own exposure; and headline
+inflation is used throughout because core inflation is unavailable for most emerging economies.
+
+% =========================================================================================================
+\section{The implementation}
+\label{sec:implementation}
+
+The project is implemented in Python with pandas, NumPy, SciPy, scikit-learn and Matplotlib, and is available
+in the public repository given in the footnote on the first page. Each stage is a separate notebook that can be run on its own: \texttt{01\_get\_data} verifies the raw
+files, \texttt{02\_clean\_data} applies the cleaning rules of Section~\ref{sec:data}, \texttt{03\_model} tunes,
+fits and evaluates the models and runs the tests and robustness checks, \texttt{04\_figures} draws the figures and
+writes the tables of this paper, and \texttt{05\_extensions} contains the follow-up analysis of
+Section~\ref{sec:followup-method}.
+Code used in more than one notebook---paths, sample definitions, the split, the model grids, the
+cross-validation folds, the Diebold--Mariano test and the plotting style---lives in one module,
+\texttt{src/inflation\_tools.py}, which is installed with the other requirements and imported by every
+notebook. Every notebook runs from top to bottom in a fresh kernel. Each notebook writes its outputs to
+\texttt{data/processed} or \texttt{results}, and every figure and table in this paper is generated by code:
+the tables are written as \LaTeX\ files by notebooks 04 and 05 directly from the result files, so that no number
+in the tables was typed by hand. Random seeds are fixed.
+
+All computations were run in the course's Nuvolos workspace without any other resource. The whole pipeline
+takes about 25 to 30 minutes there, most of it spent on the cross-validation of the random forest (notebook 03)
+and on the yearly re-estimation (notebook 05). Re-running the pipeline in the workspace (scikit-learn 1.8) reproduced the main
+MAEs, which were first computed with scikit-learn 1.9, to the third decimal.
+
+% =========================================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Main comparison}
+\Cref{tab:main} reports the test-period MAE of every model and its gain over the benchmark;
+\cref{fig:gains} shows the gains. The benchmark misses actual inflation six months ahead by 2.21~pp on
+average. The random forest with commodity predictors is the most accurate model in every group, with an MAE of
+2.07~pp and a gain of 6.3\%, and it is the only model whose advantage is statistically significant
+($p=0.010$). The linear models with commodities improve on the benchmark by only about 1\%, and without
+commodities they are less accurate than the benchmark overall (though not in advanced economies). Regularisation (ridge) and dimension reduction (PCA) make
+no practical difference to OLS: with six to twelve predictors and tens of thousands of observations, overfitting
+is not what limits the linear models.
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{Test-period accuracy, January 2010 to September 2024. MAE in percentage points; gain over the
+    benchmark in percent in parentheses (equation~\ref{eq:gain}). DM $p$: Diebold--Mariano test of equal accuracy with
+    the benchmark, all countries.}
+  \label{tab:main}
+  \begin{center}
+    \input{tables/main_results.tex}
+  \end{center}
+\end{table}
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig2_gain_by_model_group.pdf}
+  \caption{Gain in MAE over the benchmark by model, feature set and country group, test period.}
+  \label{fig:gains}
+\end{figure}
+
+Commodity prices help, but only inside the random forest: adding them raises the forest's overall gain from
+1.2\% to 6.3\%, and the difference between the two forests is significant in both advanced ($p=0.016$) and
+emerging economies ($p<0.001$). Commodity prices seem to matter mostly in particular states, such as large price swings, which a linear model
+with fixed coefficients cannot capture. This was not anticipated in the training years: in cross-validation the
+forest without commodities was slightly more accurate (MAE 2.389 versus 2.412~pp; benchmark 2.450), and all
+linear models were worse than the benchmark (2.59 to 2.67~pp). The commodity-driven test period differs from
+the training years in exactly this respect.
+
+\subsection{Advanced versus emerging economies}
+The relative gain of the random forest is almost three times larger in advanced economies (14.8\%, $p=0.020$)
+than in emerging economies (5.1\%, $p=0.009$). In absolute terms, the average miss falls by 0.19~pp and 0.13~pp
+respectively. The forest beats the benchmark in 34 of the 36 advanced economies but in only 91 of the 145 emerging
+economies (63\%). Emerging-economy inflation is thus harder both to forecast and to improve upon, in line with its higher
+volatility, the larger role of domestic factors (exchange rates, food supply, administered prices) that the
+predictors do not capture, and the many emerging economies that enter the data only after the training period.
+
+\subsection{Accuracy against actual inflation}
+\Cref{tab:accuracy} looks at the errors themselves rather than at the ratio to the benchmark. In advanced
+economies the forest is better throughout the distribution: the median miss falls from 0.76 to 0.70~pp, the
+share of forecasts within one percentage point of the truth rises from 60\% to 64\%, and the share within two
+points from 82\% to 86\%. In emerging economies, by contrast, the typical forecast does not improve: the median
+miss is slightly larger (1.48 versus 1.45~pp) and the share within one point is slightly lower. The forest's
+advantage there comes entirely from smaller large errors, as the fall in the root mean squared error from 4.24
+to 3.91~pp shows. Splitting the test rows by the level of inflation confirms this pattern: when inflation is
+between 10\% and 20\%, the forest's gain is 35.2\% in advanced and 13.2\% in emerging economies, whereas for
+emerging economies with inflation between 2\% and 10\% it is between $-1.7\%$ and zero.
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{Accuracy against actual inflation six months ahead, test period. MAE, median absolute error and RMSE
+    in percentage points; last two columns: share of forecasts within one and two percentage points of actual
+    inflation. Random forest with commodity predictors.}
+  \label{tab:accuracy}
+  \begin{center}
+    \input{tables/accuracy_vs_actual.tex}
+  \end{center}
+\end{table}
+
+\subsection{Accuracy over time}
+\Cref{tab:periods} splits the test period into four sub-periods. In the calm years
+2010--2019 the forest's gains are small (1--6\%). The gains rise to between about 8\% and 23\% in 2020--2024. \Cref{fig:actual}
+shows why: when inflation rose sharply from 2021, the no-change forecast lagged behind actual inflation by
+roughly the forecast horizon, overshooting on the way up and on the way down. The forest anticipated part of the
+rise, presumably helped by inflation's own momentum and by rising energy and food prices, and turned down
+earlier than the benchmark in 2022. It did not, however, predict the surge: its forecasts also lagged and missed the
+peak.
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{MAE of the benchmark / random forest with commodities by sub-period (percentage points), with the
+    forest's gain in percent.}
+  \label{tab:periods}
+  \begin{center}
+    \input{tables/period_results.tex}
+  \end{center}
+\end{table}
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{figures/fig5_forecast_vs_actual.pdf}
+  \caption{Actual inflation six months ahead and the two forecasts, simple averages across countries in each
+    group, test period.}
+  \label{fig:actual}
+\end{figure}
+
+\subsection{What the random forest uses}
+\Cref{fig:importance} shows the impurity-based importance of each predictor in the forest. Inflation's own
+history accounts for 91\% of the total, and last month's inflation alone for about 56\%. Food prices account for
+6\%, oil and energy for 2\% and the emerging-economy dummy for 1\%. Commodity prices thus play a small role on
+average but a decisive one at the margin, separating the significant forest from the insignificant one
+(importances are only a rough guide, as they divide credit among correlated predictors).
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figures/fig4_rf_importance.pdf}
+  \caption{Impurity-based importance of the predictors in the random forest with commodity predictors.}
+  \label{fig:importance}
+\end{figure}
+
+\subsection{Robustness}
+\Cref{tab:robustness} repeats the comparison under five alternative designs. The forest with commodities beats
+the benchmark in every design and group: overall gains are 5.2--9.8\% ($p$ between 0.003 and 0.015), advanced
+gains 13.0--17.3\% and emerging gains 4.2--8.6\%. Restricting the evaluation to the 127 countries that appear in
+the training years raises the overall gain to 7.3\%, so the result is not driven by countries the model has
+never seen, and the gap between the two groups is equally stable.
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{Robustness: gain of the random forest with commodities over the benchmark (percent) and
+    Diebold--Mariano $p$-value for all countries.}
+  \label{tab:robustness}
+  \begin{center}
+    \input{tables/robustness.tex}
+  \end{center}
+\end{table}
+
+\subsection{Follow-up analysis (exploratory)}
+\label{sec:followup}
+\Cref{tab:extension} reports the follow-up analysis of Section~\ref{sec:followup-method}.
+In the training years, the yearly re-estimated gradient-boosting model with the change target had the lowest
+pseudo out-of-sample error (MAE 2.46~pp against 2.89 for the benchmark, January 2003 to May 2009), and it was
+therefore named as the selected variant before the test years were scored. In the test years it reaches an MAE
+of 2.00~pp, a gain of 9.8\% overall, 11.9\% in advanced and 9.5\% in emerging economies. It is significantly more
+accurate than the main random forest overall ($p=0.005$) and in emerging economies ($p<0.001$), but not in
+advanced economies ($p=0.18$), where it is in fact slightly less accurate than the main forest.
+
+\begin{table}[tbhp]
+  \footnotesize
+  \caption{Follow-up analysis: test-period MAE (percentage points) and gain over the benchmark (percent) of the
+    tree models with commodity predictors. ``Once'': estimated on the training years only; ``Yearly'':
+    re-estimated every January. $^\ast$Main model of \cref{tab:main}. $^\dagger$Variant selected on the
+    training years. All 26 variants are reported in \texttt{results/tables/extension\_results.csv}.}
+  \label{tab:extension}
+  \begin{center}
+    \input{tables/extension_results.tex}
+  \end{center}
+\end{table}
+
+Across the variants, yearly re-estimation improves every model overall and in emerging economies (though not
+always in advanced economies), and gradient boosting beats the random forest in emerging economies in every
+configuration. Predicting the change in inflation helped the tree models in the training years but not in the
+test years, where the level target is better. These results should be read with care: the changes were looked for after the main results were known, and
+26 variants were scored on a test period already used once. The gain would need to be confirmed on new data,
+for example inflation after September 2024.
+
+% =========================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper asked whether a country's own inflation history and global commodity prices can forecast headline
+inflation six months ahead better than the assumption that inflation stays where it is. For a panel of 181
+countries evaluated over 2010--2024, the answer is a qualified yes. A random forest that combines the two
+sources lowers the mean absolute error by 6.3\% overall, a gain that is statistically significant and robust
+to the main design choices. Linear models with the same information do not beat the benchmark, and commodity
+prices are useful only in combination with a flexible model.
+
+The gain differs sharply between groups: about 15\% in advanced economies, for almost every country, but about
+5\% in emerging economies, where it comes from avoiding large misses and holds for only two-thirds of countries.
+It is also concentrated in 2020--2024; in calm periods the no-change forecast remains very hard to beat, as the
+literature since \cite{atkeson2001} would lead one to expect.
+
+Three limitations stand out. The predictors leave out domestic drivers---exchange rates, wages, expectations
+and monetary policy---that matter most in emerging economies. A model frozen in 2009 cannot adapt to countries
+that enter the data later; yearly re-estimation seems to help, but that evidence is exploratory. And one large
+inflation episode accounts for much of the gain. Natural next steps are country-specific exchange rates, survey
+expectations and a test on inflation after 2024.
+
+\appendix
+\section{Declaration of tools used}
+\label{app:tools}
+
+In accordance with the course guidelines, Claude (Anthropic) was used to support methodological discussions, data
+consistency checks, AI-assisted programming and debugging, code documentation and exploration of alternative model
+specifications.
+
+\paragraph{Author's contribution and responsibility}
+I selected the research question, motivating article and scope of the analysis, developed computational logic,
+executed every computational notebook in the Nuvolos workspace, checked the outputs, and reviewed and edited the
+AI-assisted written materials. I take full responsibility for the methodological decisions, reported findings,
+interpretations and final content of this paper and its accompanying repository.
+
+% =========================================================================================================
+\bibliographystyle{siamplain}
+\bibliography{references}
+
+\end{document}
